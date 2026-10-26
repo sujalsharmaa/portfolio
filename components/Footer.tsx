@@ -13,7 +13,7 @@ const Footer = () => {
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      href: 'https://linkedin.com/in/sujalsharma',
+      href: 'www.linkedin.com/in/sujal-sharma-b441ba23b',
       color: 'hover:text-blue-500',
     },
     {
