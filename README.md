@@ -105,7 +105,7 @@ The palette (mustard, navy and ribbon red) is defined under `colors` in `tailwin
 ## 📞 Contact
 
 - **Email**: sujalsharma151@gmail.com
-- **LinkedIn**: [linkedin.com/in/sujal-sharma-b441ba23b](https://www.linkedin.com/in/sujal-sharma-b441ba23b)
+- **LinkedIn**: [linkedin.com/in/sujal-sharma-b441ba23b](https://www.linkedin.com/in/sujal-sharma-b441ba23b/)
 - **GitHub**: [github.com/sujalsharmaa](https://github.com/sujalsharmaa)
 - **Medium**: [medium.com/@sujalsharma151](https://medium.com/@sujalsharma151)
 
