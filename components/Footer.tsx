@@ -1,58 +1,28 @@
-'use client';
+import { links } from '@/lib/site';
 
-import { Github, Linkedin, Mail } from 'lucide-react';
-
-const Footer = () => {
-  const socialLinks = [
-    {
-      icon: Github,
-      label: 'GitHub',
-      href: 'https://github.com/sujalsharmaa',
-      color: 'hover:text-gray-400',
-    },
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      href: 'www.linkedin.com/in/sujal-sharma-b441ba23b',
-      color: 'hover:text-blue-500',
-    },
-    {
-      icon: Mail,
-      label: 'Email',
-      href: 'mailto:sujalsharma151@gmail.com',
-      color: 'hover:text-red-500',
-    },
-  ];
-
-  return (
-    <footer className="bg-dark-900 border-t border-gray-800 py-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="text-gray-400 text-sm mb-4 md:mb-0">
-            <p>© 2024 Sujal Sharma. All rights reserved.</p>
-          </div>
-
-          <div className="flex space-x-6">
-            {socialLinks.map((link) => {
-              const Icon = link.icon;
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`text-gray-500 ${link.color} transition-colors duration-300`}
-                  aria-label={link.label}
-                >
-                  <Icon size={20} />
-                </a>
-              );
-            })}
-          </div>
-        </div>
+const Footer = () => (
+  <footer className="bg-navy py-8 text-white">
+    <div className="wrap flex flex-col justify-between gap-3 text-[15px] sm:flex-row sm:items-center">
+      <p>© {new Date().getFullYear()} Sujal Sharma</p>
+      <div className="flex gap-6">
+        {[
+          ['GitHub', links.github],
+          ['LinkedIn', links.linkedin],
+          ['Medium', links.medium],
+        ].map(([label, href]) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-[44px] items-center underline-offset-4 hover:underline"
+          >
+            {label}
+          </a>
+        ))}
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;

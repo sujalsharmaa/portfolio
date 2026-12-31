@@ -1,26 +1,25 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/archivo/wdth.css';
 import './globals.css';
 
+const title = 'Sujal Sharma, Cloud & DevOps Engineer';
+const description =
+  'Cloud and DevOps engineer building distributed applications and running them on Kubernetes with Terraform, Jenkins, Argo CD, Istio and Prometheus.';
+
 export const metadata: Metadata = {
-  title: 'Sujal Sharma - Cloud & DevOps Engineer',
-  description: 'Portfolio of Sujal Sharma - Cloud & DevOps Engineer with expertise in Kubernetes, AWS, and Distributed Systems',
-  keywords: 'Cloud Engineer, DevOps, Kubernetes, AWS, Distributed Systems',
-  openGraph: {
-    title: 'Sujal Sharma - Cloud & DevOps Engineer',
-    description: 'Portfolio showcasing skills, projects, and experience',
-  },
+  title,
+  description,
+  openGraph: { title, description, type: 'website' },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: '#eeb42f',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

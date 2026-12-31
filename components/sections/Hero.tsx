@@ -1,138 +1,53 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Download } from 'lucide-react';
+import ClusterMap from '@/components/ClusterMap';
+import { links, resumeFileName } from '@/lib/site';
 
-const Hero = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
+const Hero = () => (
+  <section id="top" className="bg-mustard pb-14 pt-6 md:pb-20 lg:pt-10">
+    <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
+      <div>
+        <div className="mb-7 flex items-center gap-4">
+          <Image
+            src="/media/sujal-sharma.jpg"
+            alt="Sujal Sharma"
+            width={72}
+            height={72}
+            priority
+            className="h-[72px] w-[72px] rounded-full object-cover"
+          />
+          <p className="leading-snug">
+            <span className="block font-bold">Sujal Sharma</span>
+            Cloud &amp; DevOps Engineer, India
+          </p>
+        </div>
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: 'easeOut' },
-    },
-  };
+        <h1 className="text-[2.4rem] sm:text-5xl xl:text-[3.5rem]">
+          I build distributed apps and run them on Kubernetes.
+        </h1>
 
-  return (
-    <section
-      id="hero"
-      className="min-h-screen flex items-center justify-center pt-20 pb-10 px-4"
-    >
-      <div className="max-w-4xl mx-auto text-center">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.div variants={itemVariants} className="mb-6">
-            <div className="inline-block px-4 py-2 bg-primary/10 rounded-full border border-primary/30 mb-4">
-              <span className="text-primary text-sm font-semibold">Welcome to my portfolio</span>
-            </div>
-          </motion.div>
+        <p className="mt-6 max-w-[34rem] text-lg">
+          My projects ship through Jenkins and Argo CD, run behind an Istio mesh, and report to
+          Prometheus and Grafana. I&apos;m certified in AWS development and Terraform.
+        </p>
 
-          <motion.div variants={itemVariants} className="flex items-center justify-center mb-6">
-            <div className="mr-6">
-              <Image
-                src="/sujalsharma_image%20-%20Copy.jpg"
-                alt="Sujal Sharma"
-                width={160}
-                height={160}
-                className="rounded-full object-cover"
-              />
-            </div>
-            <motion.h1
-            variants={itemVariants}
-            className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6"
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" className="btn bg-navy text-white hover:bg-navy-raised">
+            See the projects <ArrowDown size={18} aria-hidden />
+          </a>
+          <a
+            href={links.resume}
+            download={resumeFileName}
+            className="btn border-2 border-navy hover:bg-navy hover:text-white"
           >
-            Hi, I'm{' '}
-            <span className="gradient-text">Sujal Sharma</span>
-          </motion.h1>
-          </motion.div>
-
-          <motion.p
-            variants={itemVariants}
-            className="text-xl sm:text-2xl text-gray-400 mb-4"
-          >
-            Cloud & DevOps Engineer
-          </motion.p>
-
-          <motion.p
-            variants={itemVariants}
-            className="text-lg text-gray-500 mb-8 max-w-2xl mx-auto"
-          >
-            Passionate about building scalable cloud infrastructure and solving complex distributed systems problems. Specialized in Kubernetes, AWS, and modern DevOps practices.
-          </motion.p>
-
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
-          >
-            <a
-              href="#projects"
-              className="inline-flex items-center justify-center px-8 py-3 bg-primary text-white rounded-lg hover:bg-blue-600 font-semibold transition-colors"
-            >
-              View My Work
-              <ArrowRight className="ml-2" size={20} />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center px-8 py-3 border border-primary text-primary rounded-lg hover:bg-primary/10 font-semibold transition-colors"
-            >
-              Get In Touch
-            </a>
-            <a
-              href="/Sujal_Sharma_ATS_Cloud_DevOps_Resume (1).docx"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-6 py-3 bg-secondary text-white rounded-lg hover:opacity-90 font-semibold transition-colors"
-            >
-              Download Resume
-            </a>
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            className="flex gap-6 justify-center"
-          >
-            <a
-              href="https://github.com/sujalsharmaa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-primary transition-colors"
-            >
-              <Github size={24} />
-            </a>
-            <a
-              href="https://linkedin.com/in/sujalsharma"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-primary transition-colors"
-            >
-              <Linkedin size={24} />
-            </a>
-            <a
-              href="mailto:sujalsharma151@gmail.com"
-              className="text-gray-400 hover:text-primary transition-colors"
-            >
-              <Mail size={24} />
-            </a>
-          </motion.div>
-        </motion.div>
+            Download resume <Download size={18} aria-hidden />
+          </a>
+        </div>
       </div>
-    </section>
-  );
-};
+
+      <ClusterMap />
+    </div>
+  </section>
+);
 
 export default Hero;

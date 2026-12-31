@@ -6,28 +6,16 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Taken from the portrait: mustard kurta, navy waistcoat, red ribbon.
       colors: {
-        dark: {
-          50: '#f9fafb',
-          100: '#f3f4f6',
-          900: '#111827',
-        },
-        primary: '#3b82f6',
-        secondary: '#10b981',
+        mustard: { DEFAULT: '#eeb42f', deep: '#c98f12' },
+        navy: { DEFAULT: '#14172e', raised: '#20253f', line: '#454c70' },
+        ribbon: { DEFAULT: '#c4202f', bright: '#ff5a5f' },
+        rule: '#d9dae1',
+        muted: '#555a70',
       },
-      animation: {
-        'fade-in': 'fadeIn 0.5s ease-in',
-        'slide-up': 'slideUp 0.5s ease-out',
-      },
-      keyframes: {
-        fadeIn: {
-          'from': { opacity: '0' },
-          'to': { opacity: '1' },
-        },
-        slideUp: {
-          'from': { transform: 'translateY(10px)', opacity: '0' },
-          'to': { transform: 'translateY(0)', opacity: '1' },
-        },
+      fontFamily: {
+        sans: ['"Archivo Variable"', 'Archivo', 'system-ui', 'sans-serif'],
       },
     },
   },
