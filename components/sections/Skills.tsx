@@ -1,111 +1,59 @@
-'use client';
+const skills = [
+  {
+    area: 'Cloud',
+    tools: 'AWS: EKS, EC2, S3, IAM, RDS, Lambda, API Gateway, CloudFront, Route 53, CloudWatch',
+    used: 'SheetWise on AWS',
+  },
+  {
+    area: 'Containers and mesh',
+    tools: 'Docker, Kubernetes, Helm, Istio, Nginx Ingress',
+    used: 'CloudSync, SheetWise',
+  },
+  {
+    area: 'Delivery',
+    tools: 'Terraform, Jenkins, Argo CD, GitHub Actions, Bash, Linux',
+    used: 'CloudSync, SheetWise, URL Shortener',
+  },
+  {
+    area: 'Observability',
+    tools: 'Prometheus, Grafana, Kiali, CloudWatch, Fluentd, Kibana',
+    used: 'CloudSync, SheetWise',
+  },
+  {
+    area: 'Backend',
+    tools: 'Node.js, Express, Spring Boot, REST, GraphQL, gRPC, WebSockets',
+    used: 'CloudSync, SheetWise, Go microservices',
+  },
+  {
+    area: 'Languages',
+    tools: 'TypeScript, JavaScript, Java, Python, Go',
+    used: 'TypeScript in most projects, Go in the gRPC services',
+  },
+  {
+    area: 'Data and messaging',
+    tools: 'PostgreSQL, MongoDB, Redis, Elasticsearch, DynamoDB, ChromaDB, Kafka',
+    used: 'CloudSync, SheetWise, LMS Platform',
+  },
+];
 
-import { motion } from 'framer-motion';
-
-const Skills = () => {
-  const skillCategories = [
-    {
-      category: 'Cloud & Platforms',
-      skills: ['AWS (EKS, EC2, S3, IAM, Route53, CloudFront, Lambda, RDS, CloudWatch, API Gateway)', 'Terraform', 'Serverless'],
-    },
-    {
-      category: 'Containerization & Orchestration',
-      skills: ['Docker', 'Kubernetes (EKS)', 'Helm', 'Istio'],
-    },
-    {
-      category: 'Observability',
-      skills: ['Prometheus', 'Grafana', 'Kiali', 'CloudWatch'],
-    },
-    {
-      category: 'Databases',
-      skills: ['PostgreSQL', 'MongoDB', 'Redis', 'Elasticsearch', 'DynamoDB', 'ChromaDB'],
-    },
-    {
-      category: 'Backend & Languages',
-      skills: ['Node.js', 'Express.js', 'Java', 'Python', 'JavaScript', 'TypeScript'],
-    },
-    {
-      category: 'DevOps & CI/CD',
-      skills: ['Jenkins', 'Argo CD', 'GitOps', 'Bash', 'Linux'],
-    },
-    {
-      category: 'Messaging & Streaming',
-      skills: ['Kafka', 'Redis Pub/Sub'],
-    },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
-
-  return (
-    <section id="skills" className="py-20 px-4 bg-dark-900">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={itemVariants}
-        >
-          <div className="inline-block px-4 py-2 bg-primary/10 rounded-full border border-primary/30 mb-4">
-            <span className="text-primary text-sm font-semibold">Skills & Expertise</span>
+const Skills = () => (
+  <section id="skills" className="section">
+    <div className="wrap">
+      <h2 className="section-title">Tools I use, and where I&apos;ve used them</h2>
+      <dl className="mt-10 border-t-2 border-navy">
+        {skills.map((row) => (
+          <div
+            key={row.area}
+            className="grid gap-x-8 gap-y-1 border-b border-rule py-5 md:grid-cols-[minmax(0,3fr)_minmax(0,6fr)_minmax(0,3fr)] md:items-baseline"
+          >
+            <dt className="text-xl font-bold">{row.area}</dt>
+            <dd>{row.tools}</dd>
+            <dd className="text-[15px] text-muted">{row.used}</dd>
           </div>
-        </motion.div>
-
-        <motion.h2
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={itemVariants}
-          className="text-4xl md:text-5xl font-bold mb-12 mt-4"
-        >
-          Technical Skills
-        </motion.h2>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {skillCategories.map((category, idx) => (
-            <motion.div
-              key={idx}
-              variants={itemVariants}
-              className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-lg p-6 border border-gray-700 hover:border-primary/50 transition-colors glow-effect hover:shadow-primary/10"
-            >
-              <h3 className="text-xl font-bold mb-4 text-primary">
-                {category.category}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, i) => (
-                  <span
-                    key={i}
-                    className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-medium border border-primary/30 hover:bg-primary/30 transition-colors"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+        ))}
+      </dl>
+    </div>
+  </section>
+);
 
 export default Skills;

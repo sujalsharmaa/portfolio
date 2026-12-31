@@ -2,35 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-[17px] leading-relaxed text-navy antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    text-wrap: balance;
+    @apply font-bold leading-[1.08] tracking-tight;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    @apply bg-navy text-mustard;
+  }
 }
 
-body {
-  @apply bg-dark-900 text-gray-100 font-sans;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .section-title {
+    @apply text-3xl leading-[1.12] md:text-[2.75rem] md:leading-[1.1];
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md px-5 font-semibold transition-colors;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 font-semibold underline decoration-2 underline-offset-4 transition-colors hover:text-ribbon;
+  }
 }
 
-* {
-  @apply transition-colors duration-300;
+/* Requests moving along the active route in the cluster map */
+.route-flow {
+  stroke-dasharray: 2 14;
+  animation: route-flow 0.7s linear infinite;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
 }
 
-::-webkit-scrollbar-track {
-  @apply bg-dark-900;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-::-webkit-scrollbar-thumb {
-  @apply bg-primary rounded-full hover:bg-blue-600;
-}
-
-.gradient-text {
-  @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
-}
-
-.glow-effect {
-  @apply shadow-lg shadow-primary/20;
+  .route-flow {
+    animation: none;
+  }
 }

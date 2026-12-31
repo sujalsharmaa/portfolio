@@ -2,70 +2,82 @@
 
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import Link from 'next/link';
+import { links, resumeFileName } from '@/lib/site';
+
+const navLinks = [
+  { href: '#projects', label: 'Projects' },
+  { href: '#observability', label: 'Observability' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#about', label: 'About' },
+  { href: '#writing', label: 'Writing' },
+  { href: '#contact', label: 'Contact' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const navLinks = [
-    { href: '#hero', label: 'Home' },
-    { href: '#about', label: 'About' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#contact', label: 'Contact' },
-    { href: '/Sujal_Sharma_ATS_Cloud_DevOps_Resume (1).docx', label: 'Resume' },
-  ];
-
   return (
-    <nav className="fixed top-0 w-full bg-dark-900/90 backdrop-blur-md border-b border-gray-800 z-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link href="#" className="flex items-center space-x-2 group">
-            <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white font-bold group-hover:shadow-lg group-hover:shadow-primary/30 transition-all">
-              SS
-            </div>
-            <span className="text-lg font-bold gradient-text">Sujal</span>
-          </Link>
+    <header className="sticky top-0 z-50 bg-mustard">
+      <nav className="wrap" aria-label="Main">
+        <div className="flex h-16 items-center justify-between">
+          <a href="#top" className="flex min-h-[44px] items-center text-lg font-bold tracking-tight">
+            Sujal Sharma
+          </a>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden items-center gap-7 lg:flex">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-gray-300 hover:text-primary transition-colors duration-300"
+                className="font-medium decoration-2 underline-offset-8 hover:underline"
               >
                 {link.label}
               </a>
             ))}
+            <a
+              href={links.resume}
+              download={resumeFileName}
+              className="btn min-h-[40px] bg-navy text-white hover:bg-navy-raised"
+            >
+              Resume
+            </a>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-gray-300 hover:text-primary"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            className="-mr-2.5 flex h-11 w-11 items-center justify-center lg:hidden"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden pb-4 space-y-2 animate-fade-in">
+          <div id="mobile-menu" className="border-t border-navy/20 pb-5 pt-2 lg:hidden">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="block px-3 py-2 text-gray-300 hover:text-primary hover:bg-gray-800 rounded-lg transition-colors"
                 onClick={() => setIsOpen(false)}
+                className="flex min-h-[48px] items-center text-lg font-medium"
               >
                 {link.label}
               </a>
             ))}
+            <a
+              href={links.resume}
+              download={resumeFileName}
+              className="btn mt-2 w-full bg-navy text-white"
+            >
+              Download resume
+            </a>
           </div>
         )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 

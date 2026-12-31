@@ -1,27 +1,27 @@
-import Hero from '@/components/sections/Hero';
 import Navbar from '@/components/Navbar';
-import About from '@/components/sections/About';
-import Skills from '@/components/sections/Skills';
-import Certifications from '@/components/sections/Certifications';
-import Projects from '@/components/sections/Projects';
-import OpenSource from '@/components/sections/OpenSource';
-import TechStack from '@/components/sections/TechStack';
-import Contact from '@/components/sections/Contact';
 import Footer from '@/components/Footer';
+import Hero from '@/components/sections/Hero';
+import Projects from '@/components/sections/Projects';
+import Observability from '@/components/sections/Observability';
+import Skills from '@/components/sections/Skills';
+import About from '@/components/sections/About';
+import Writing from '@/components/sections/Writing';
+import Contact from '@/components/sections/Contact';
 
 export default function Home() {
   return (
-    <main>
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Certifications />
-      <Projects />
-      <OpenSource />
-      <TechStack />
-      <Contact />
+      <main>
+        <Hero />
+        <Projects />
+        <Observability />
+        <Skills />
+        <About />
+        <Writing />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

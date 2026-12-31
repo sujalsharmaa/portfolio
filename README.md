@@ -4,20 +4,15 @@ A modern, responsive portfolio website built with Next.js 14, React 18, TypeScri
 
 ## 🚀 Features
 
-- **Modern Design**: Clean, dark-themed portfolio with smooth animations
+- **Modern Design**: Mustard, navy and red palette with real project evidence
 - **Responsive**: Mobile-first design that works on all devices
 - **Fast Performance**: Built with Next.js for optimal performance
-- **Smooth Animations**: Framer Motion animations for engaging interactions
 - **SEO Optimized**: Proper meta tags and semantic HTML
 - **Sections**:
-  - Hero section with call-to-action
-  - About me with professional background
-  - Technical skills organized by category
-  - Professional certifications
-  - Featured projects and portfolio work
-  - Open source contributions
-  - Technology stack with proficiency levels
-  - Contact information and social links
+  - Hero with an interactive map of the SheetWise cluster
+  - CloudSync and SheetWise case studies, plus other repositories
+  - Kiali and Grafana recordings
+  - Skills, certifications, education, writing and contact
 
 ## 🛠️ Tech Stack
 
@@ -25,7 +20,7 @@ A modern, responsive portfolio website built with Next.js 14, React 18, TypeScri
 - **UI Library**: React 18
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
+- **Font**: Archivo, self-hosted through Fontsource
 - **Icons**: Lucide React
 
 ## 📋 Prerequisites
@@ -81,12 +76,11 @@ portfolio/
 │   ├── Footer.tsx          # Footer component
 │   └── sections/           # Page sections
 │       ├── Hero.tsx
-│       ├── About.tsx
-│       ├── Skills.tsx
-│       ├── Certifications.tsx
 │       ├── Projects.tsx
-│       ├── OpenSource.tsx
-│       ├── TechStack.tsx
+│       ├── Observability.tsx
+│       ├── Skills.tsx
+│       ├── About.tsx
+│       ├── Writing.tsx
 │       └── Contact.tsx
 ├── package.json
 ├── tsconfig.json
@@ -99,30 +93,19 @@ portfolio/
 
 ### Update Your Information
 
-1. **Hero Section**: Edit `components/sections/Hero.tsx`
-2. **About Section**: Edit `components/sections/About.tsx`
-3. **Skills**: Edit `components/sections/Skills.tsx`
-4. **Certifications**: Edit `components/sections/Certifications.tsx`
-5. **Projects**: Edit `components/sections/Projects.tsx`
-6. **Open Source**: Edit `components/sections/OpenSource.tsx`
-7. **Tech Stack**: Edit `components/sections/TechStack.tsx`
-8. **Contact**: Edit `components/sections/Contact.tsx` and `components/Footer.tsx`
+1. **Links and resume**: Edit `lib/site.ts`
+2. **Page sections**: Edit the matching file in `components/sections/`
+3. **Cluster map**: Edit the nodes and routes in `components/ClusterMap.tsx`
+4. **Images and recordings**: Replace files in `public/media/`
 
 ## 🎨 Colors & Styling
 
-The portfolio uses a dark theme with primary (blue) and secondary (green) accent colors. Customize in `tailwind.config.js`:
-
-```js
-colors: {
-  primary: '#3b82f6',      // Blue
-  secondary: '#10b981',    // Green
-}
-```
+The palette (mustard, navy and ribbon red) is defined under `colors` in `tailwind.config.js`.
 
 ## 📞 Contact
 
 - **Email**: sujalsharma151@gmail.com
-- **LinkedIn**: [linkedin.com/in/sujalsharma](https://linkedin.com/in/sujalsharma)
+- **LinkedIn**: [linkedin.com/in/sujal-sharma-b441ba23b](https://www.linkedin.com/in/sujal-sharma-b441ba23b/)
 - **GitHub**: [github.com/sujalsharmaa](https://github.com/sujalsharmaa)
 - **Medium**: [medium.com/@sujalsharma151](https://medium.com/@sujalsharma151)
 
@@ -134,5 +117,4 @@ This project is open source and available under the MIT License.
 
 - Next.js documentation
 - Tailwind CSS
-- Framer Motion
 - Lucide React Icons
